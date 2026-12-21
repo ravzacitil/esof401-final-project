@@ -10,6 +10,8 @@ scrape_configs:
     metrics_path: /metrics
     static_configs:
       - targets: ["app:8000"]   # "app" = service name in docker-compose.yml
+        labels:
+          student: "Ravza Citil 20222022441"   # extra label added to every metric of this target
 
   - job_name: prometheus
     static_configs:
