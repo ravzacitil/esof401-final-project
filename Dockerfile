@@ -7,6 +7,9 @@ RUN python -m venv /opt/venv \
 
 # ---- Stage 2: small runtime image with only what the app needs
 FROM python:3.12-slim
+# Links the image in GitHub Container Registry to this repository
+LABEL org.opencontainers.image.source="https://github.com/ravzacitil/esof401-final-project" \
+      org.opencontainers.image.description="ESOF401 To-Do API - Ravza Çitil (20222022441)"
 WORKDIR /app
 # Run as a non-root user (good security practice)
 RUN useradd --create-home appuser
