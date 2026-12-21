@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s        # how often Prometheus pulls /metrics
+  evaluation_interval: 5s    # how often alert rules are checked
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: todo-app
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]   # "app" = service name in docker-compose.yml
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

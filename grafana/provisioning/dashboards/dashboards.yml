@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: todo-app
+    folder: ESOF401
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
