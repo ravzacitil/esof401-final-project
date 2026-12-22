@@ -1,4 +1,13 @@
-# To-Do API – Ravza Çitil (20222022441) – ESOF401 Final Project
+# To-Do API – ESOF401 Final Project (Group)
+
+**Team**
+
+| Name | Student ID | GitHub |
+|------|------------|--------|
+| Ravza Çitil | 20222022441 | [@ravzacitil](https://github.com/ravzacitil) |
+| Hilal Temel | 20222022419 | [@hilaltemel](https://github.com/hilaltemel) |
+
+The division of work and each member's responsibilities are described in the project report.
 
 A small to-do list API written in Python (FastAPI) that is packaged with **Docker**,
 built, tested and packaged automatically with **GitHub Actions**, monitored with
@@ -64,7 +73,7 @@ Interactive API docs: <http://localhost:8000/docs>
    cd esof401-final-project
    ```
 
-2. Create your `.env` file and put your own name and student ID in it:
+2. Create your `.env` file and put the team members' names and student IDs in it:
 
    ```bash
    cp .env.example .env
