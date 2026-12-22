@@ -8,6 +8,7 @@ groups:
           severity: critical
         annotations:
           summary: "To-Do API is down"
+          description: "Prometheus could not scrape the app at app:8000 for 30 seconds. Check the container with docker compose ps."
 
       - alert: HighErrorRate
         # share of 5xx/4xx responses over the last minute is above 20%
@@ -19,6 +20,7 @@ groups:
           severity: warning
         annotations:
           summary: "More than 20% of requests are failing"
+          description: "{{ $value | humanizePercentage }} of requests returned 4xx or 5xx in the last minute. Check the error logs in Loki."
 
       - alert: SlowResponses
         expr: |
@@ -28,3 +30,4 @@ groups:
           severity: warning
         annotations:
           summary: "95th percentile response time is above 1 second"
+          description: "p95 response time is {{ $value | humanizeDuration }}. Look for slow request warnings in Loki."
