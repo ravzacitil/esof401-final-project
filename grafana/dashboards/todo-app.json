@@ -16,6 +16,7 @@
       "id": 1,
       "type": "stat",
       "title": "App status (1 = up)",
+      "description": "1 means Prometheus can reach the app, 0 means the app is down.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -100,6 +101,7 @@
       "id": 3,
       "type": "stat",
       "title": "Error rate (4xx+5xx)",
+      "description": "Share of requests that returned an error in the last minute. The HighErrorRate alert fires above 20%.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -220,6 +222,7 @@
       "id": 6,
       "type": "timeseries",
       "title": "Response time (p50 / p95)",
+      "description": "p50 is the typical request, p95 is the slowest 5%. The SlowResponses alert fires when p95 is above 1 second.",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
