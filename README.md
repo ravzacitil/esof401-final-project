@@ -121,6 +121,48 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 pytest -v
 ```
+## Monitoring and Logging
+
+### Metrics with Prometheus
+
+The app shows its numbers at `/metrics`: how many requests came in, which status code
+they returned and how long they took. Prometheus collects these numbers every 5 seconds
+(`monitoring/prometheus.yml`). It finds the app by its service name, `app:8000`, on the
+Docker Compose network.
+
+### Alert rules
+
+The rules are in `monitoring/alert_rules.yml`:
+
+- **AppDown**: the app does not answer for 30 seconds.
+- **HighErrorRate**: more than 20% of requests return an error (4xx or 5xx) for 1 minute.
+- **SlowResponses**: the 95th percentile (p95) response time is above 1 second for 1 minute.
+
+You can see them in Prometheus under **Alerts** (<http://localhost:9090/alerts>).
+
+### Grafana dashboard
+
+Grafana loads its data sources and the dashboard automatically from files when it starts
+(provisioning), so nothing has to be set up by hand. The dashboard has:
+
+- four summary boxes: app status, requests per second, error rate and to-dos created
+- a graph of requests by endpoint and status code
+- a graph of response time (p50 and p95)
+- a logs panel that can be filtered by level and searched by text
+
+### Logs with Loki and Alloy
+
+The app writes every log line as JSON. Grafana Alloy reads the logs of the app container,
+turns the `level` field (info, warning, error) into a label and sends the logs to Loki.
+Loki keeps them for 7 days. To see only the errors, open Grafana → Explore → Loki and run:
+
+```text
+{container="todo-app", level="error"}
+```
+
+We chose Loki instead of the ELK stack because Loki indexes only the labels, not the whole
+log text. It needs much less memory, so it runs easily on a laptop, and its logs appear in
+the same Grafana as the metrics.
 
 ## Useful queries
 
