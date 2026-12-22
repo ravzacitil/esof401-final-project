@@ -2,12 +2,15 @@
 
 **Team**
 
-| Name | Student ID | GitHub |
-|------|------------|--------|
-| Ravza Çitil | 20222022441 | [@ravzacitil](https://github.com/ravzacitil) |
-| Hilal Temel | 20222022419 | [@hilaltemel](https://github.com/hilaltemel) |
+| Name | Student ID | GitHub | Lead for | Reviewer for |
+|------|------------|--------|----------|--------------|
+| Ravza Çitil | 20222022441 | [@ravzacitil](https://github.com/ravzacitil) | Application and tests, Docker, GitHub Actions | Prometheus + Grafana, Loki + Alloy, demo |
+| Hilal Temel | 20222022419 | [@hilaltemel](https://github.com/hilaltemel) | Prometheus + Grafana, Loki + Alloy, demo | Application and tests, Docker, GitHub Actions |
 
-The division of work and each member's responsibilities are described in the project report.
+For every tool one member was the lead (responsible for its configuration, testing and fixes)
+and the other was the reviewer (read it line by line, ran it and explained it back), so both of
+us know all four tools. The design and the report were done together. The full division of
+work is described in the project report.
 
 A small to-do list API written in Python (FastAPI) that is packaged with **Docker**,
 built, tested and packaged automatically with **GitHub Actions**, monitored with
