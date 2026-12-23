@@ -34,3 +34,15 @@ def test_metrics_endpoint_exposes_request_counter():
     client.get("/health")
     body = client.get("/metrics").text
     assert "http_requests_total" in body
+
+
+def test_too_long_title_is_rejected():
+    assert client.post("/todos", json={"title": "x" * 201}).status_code == 422
+
+
+def test_new_todo_is_not_done():
+    created = client.post("/todos", json={"title": "Prepare the presentation"})
+    assert created.status_code == 201
+    assert created.json()["done"] is False
+
+
