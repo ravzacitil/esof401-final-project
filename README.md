@@ -1,5 +1,7 @@
 # To-Do API – ESOF401 Final Project (Group)
 
+[![CI/CD](https://github.com/ravzacitil/esof401-final-project/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/ravzacitil/esof401-final-project/actions/workflows/ci-cd.yml)
+
 **Team**
 
 | Name | Student ID | GitHub | Lead for | Reviewer for |
