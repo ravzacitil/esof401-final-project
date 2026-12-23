@@ -173,6 +173,9 @@ Prometheus (PromQL):
 ```text
 sum by (path, status) (rate(http_requests_total[1m]))
 histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m])))
+sum(rate(http_requests_total{status=~"4..|5.."}[1m])) / sum(rate(http_requests_total[1m]))
+histogram_quantile(0.95, sum by (le, path) (rate(http_request_duration_seconds_bucket[1m])))
+
 ```
 
 Loki (LogQL), in Grafana → Explore → Loki:
@@ -181,6 +184,9 @@ Loki (LogQL), in Grafana → Explore → Loki:
 {container="todo-app", level="error"}
 {container="todo-app"} |= "slow request"
 {container="todo-app"} | json | status >= 400
+sum(count_over_time({container="todo-app", level="error"}[5m]))
+sum by (level) (count_over_time({container="todo-app"}[5m]))
+
 ```
 
 ## CI/CD pipeline
